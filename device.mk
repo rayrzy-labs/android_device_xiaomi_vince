@@ -131,8 +131,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.camera.device@1.0 \
     camera.msm8953 \
     libmm-qcamera \
-    libdng_sdk.vendor \
-    Snap
+    libdng_sdk.vendor
 
 # Consumerir
 PRODUCT_PACKAGES += \
