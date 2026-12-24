@@ -1,4 +1,4 @@
-# Device Tree for Xiaomi Redmi Note 4 & 4x (Mido)
+# Device Tree for Xiaomi Redmi Note 4 & 4x (Vince)
 
 ## Spec Sheet
 
