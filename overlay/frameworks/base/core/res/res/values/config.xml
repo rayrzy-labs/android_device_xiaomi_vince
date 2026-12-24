@@ -578,4 +578,25 @@
           specified name exists on the device, autofill will be disabled by default.
     -->
     <string name="config_defaultAutofillService" translatable="false">com.google.android.gms/.autofill.service.AutofillService</string>
+
+    <!-- Whether a software navigation bar should be shown -->
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- Whether the device has a taller screen -->
+    <bool name="config_haveHigherAspectRatioScreen">true</bool>
+
+    <!-- Aspect ratio of the screen (18:9) -->
+    <item name="config_screenAspectRatio" format="float" type="dimen">2.0</item>
+
+    <!-- Whether app windows get rounded corners -->
+    <bool name="config_supportsRoundedCornersOnWindows">false</bool>
+
+    <!-- Whether to offer an option to disable the battery LED -->
+    <bool name="config_intrusiveBatteryLed">true</bool>
+
+    <!-- The battery LED is single color -->
+    <bool name="config_multiColorBatteryLed">false</bool>
+
+    <!-- The notification LED is single color -->
+    <bool name="config_multiColorNotificationLed">false</bool>
 </resources>
