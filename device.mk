@@ -425,3 +425,4 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.adb.secure=0 \
     persist.sys.usb.config=adb
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.logd.size=8M

@@ -217,3 +217,4 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # DEBUG: remove before release
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE += log_buf_len=4M

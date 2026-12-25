@@ -193,3 +193,20 @@ on boot
 # Notification LED
 on boot
     chown system system /sys/class/leds/button-backlight/brightness
+
+# DEBUG: remove before release
+on post-fs
+    start debug_logcat
+    start debug_dmesg
+
+service debug_logcat /system/bin/logcat -b all -f /cache/boot-logcat.log -r 8192 -n 8
+    user root
+    group root log
+    seclabel u:r:su:s0
+    disabled
+
+service debug_dmesg /system/bin/sh -c "dmesg -w >> /cache/boot-dmesg.log"
+    user root
+    group root log
+    seclabel u:r:su:s0
+    disabled
