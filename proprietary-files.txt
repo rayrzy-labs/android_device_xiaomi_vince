@@ -974,3 +974,6 @@ vendor/firmware/cpp_firmware_v1_8_0.fw
 
 # Speaker amp (TAS2557)
 etc/firmware/tas2557_uCDSP.bin:vendor/firmware/tas2557_uCDSP.bin
+
+# IR - from vince MIUI V11.0.2.0.OEGMIXM
+lib64/hw/consumerir.default.so:vendor/lib64/hw/consumerir.default.so
