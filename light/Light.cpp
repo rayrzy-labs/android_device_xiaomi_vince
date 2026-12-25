@@ -24,13 +24,10 @@
 
 #define LEDS            "/sys/class/leds/"
 
-#define BUTTON_LED      LEDS "button-backlight/"
 #define LCD_LED         LEDS "lcd-backlight/"
-#define RED_LED         LEDS "red/"
-#define GREEN_LED       LEDS "green/"
-#define BLUE_LED        LEDS "blue/"
+// vince: the single notification LED is exposed as button-backlight
+#define NOTIF_LED       LEDS "button-backlight/"
 
-#define BLINK           "blink"
 #define BRIGHTNESS      "brightness"
 
 #define MAX_LED_BRIGHTNESS    255
@@ -91,79 +88,8 @@ static void handleBacklight(const LightState& state) {
     set(LCD_LED BRIGHTNESS, brightness);
 }
 
-static void handleButtons(const LightState& state) {
-     uint32_t brightness = getScaledBrightness(state, MAX_LED_BRIGHTNESS);
-     set(BUTTON_LED BRIGHTNESS, brightness);
-}
-
 static void handleNotification(const LightState& state) {
-    int blink, onMs, offMs, red, green, blue;
-    uint32_t alpha;
-
-    // Extract brightness from AARRGGBB
-    alpha = (state.color >> 24) & 0xff;
-    red = (state.color >> 16) & 0xff;
-    green = (state.color >> 8) & 0xff;
-    blue = state.color & 0xff;
-
-    // Scale RGB brightness if Alpha brightness is not 0xFF
-    if (alpha != 0xff) {
-        red = (red * alpha) / 0xff;
-        green = (green * alpha) / 0xff;
-        blue = (blue * alpha) / 0xff;
-    }
-
-    switch (state.flashMode) {
-        case Flash::TIMED:
-            onMs = state.flashOnMs;
-            offMs = state.flashOffMs;
-            break;
-        case Flash::NONE:
-        default:
-            onMs = 0;
-            offMs = 0;
-            break;
-    }
-
-    if (onMs > 0 && offMs > 0) {
-        /*
-         * if ON time == OFF time
-         *   use blink mode 2
-         * else
-         *   use blink mode 1
-         */
-        if (onMs == offMs) {
-            blink = 2;
-        } else {
-            blink = 1;
-        }
-    } else {
-        blink = 0;
-    }
-
-    /* Disable blinking. */
-    set(RED_LED BLINK, 0);
-    set(GREEN_LED BLINK, 0);
-    set(BLUE_LED BLINK, 0);
-
-    /* Enable blinking */
-    if (blink){
-        if (red)
-            set(RED_LED BLINK, blink);
-        if (green)
-            set(GREEN_LED BLINK, blink);
-        if (blue)
-            set(BLUE_LED BLINK, blink);
-    } else {
-        if (red == 0 && green == 0 && blue == 0) {
-            set(RED_LED BLINK, 0);
-            set(GREEN_LED BLINK, 0);
-            set(BLUE_LED BLINK, 0);
-        }
-        set(RED_LED BRIGHTNESS, red);
-        set(GREEN_LED BRIGHTNESS, green);
-        set(BLUE_LED BRIGHTNESS, blue);
-    }
+    set(NOTIF_LED BRIGHTNESS, getScaledBrightness(state, MAX_LED_BRIGHTNESS));
 }
 
 static inline bool isLit(const LightState& state) {
@@ -176,7 +102,6 @@ static std::vector<LightBackend> backends = {
     { Type::NOTIFICATIONS, handleNotification },
     { Type::BATTERY, handleNotification },
     { Type::BACKLIGHT, handleBacklight },
-    { Type::BUTTONS, handleButtons },
 };
 
 }  // anonymous namespace

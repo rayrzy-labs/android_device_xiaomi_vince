@@ -189,3 +189,7 @@ on boot
     chmod 0660 /sys/devices/soc/soc:fpc1020/wakeup_enable
     chown system system /sys/devices/soc/soc:fpc1020/fingerdown_wait
     chmod 0660 /sys/devices/soc/soc:fpc1020/fingerdown_wait
+
+# Notification LED
+on boot
+    chown system system /sys/class/leds/button-backlight/brightness
