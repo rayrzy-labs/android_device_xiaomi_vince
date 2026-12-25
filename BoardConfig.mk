@@ -214,3 +214,6 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit from the proprietary version
 -include vendor/xiaomi/vince/BoardConfigVendor.mk
+
+# DEBUG: remove before release
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
